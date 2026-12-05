@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Reports | RentMate{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">Reports and analytics</h1>
+<h2 class="h4">Equipment performance</h2>
+<div class="table-responsive mb-5"><table class="table"><thead><tr><th>Equipment</th><th>Category</th><th>Owner</th><th>Bookings</th><th>Completed</th><th>Rent</th><th>Avg rating</th></tr></thead><tbody>
+{% for item in equipment %}<tr><td>{{ item.title }}</td><td>{{ item.category_name }}</td><td>{{ item.owner_name }}</td><td>{{ item.booking_count }}</td><td>{{ item.completed_count }}</td><td>₹{{ "%.2f"|format(item.gross_rent) }}</td><td>{{ "%.1f"|format(item.average_rating) }}</td></tr>{% else %}<tr><td colspan="7">No equipment data.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2 class="h4">Owner rental summary</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>Owner</th><th>Listings</th><th>Completed rentals</th><th>Rental earnings</th></tr></thead><tbody>
+{% for owner in owners %}<tr><td>{{ owner.owner_name }}</td><td>{{ owner.listed_equipment }}</td><td>{{ owner.completed_rentals }}</td><td>₹{{ "%.2f"|format(owner.rental_earnings) }}</td></tr>{% else %}<tr><td colspan="4">No owner data.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

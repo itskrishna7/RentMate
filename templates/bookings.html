@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}My bookings | RentMate{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">My bookings</h1>
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th>Equipment</th><th>Rental dates</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for booking in bookings %}
+    <tr>
+      <td>{{ booking.equipment_title }}</td>
+      <td>{{ booking.start_date }} – {{ booking.end_date }}</td>
+      <td>₹{{ "%.2f"|format(booking.total_amount) }}</td>
+      <td><span class="badge text-bg-secondary">{{ booking.status }}</span></td>
+      <td class="d-flex flex-wrap gap-2">
+        {% if booking.status == 'pending' %}
+        <form method="post" action="{{ url_for('booking.cancel', booking_id=booking.booking_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Cancel</button></form>
+        {% elif booking.status == 'approved' %}
+        <form method="post" action="{{ url_for('booking.pay', booking_id=booking.booking_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-primary">Pay (simulation)</button></form>
+        {% elif booking.status == 'paid' %}
+        <form method="post" action="{{ url_for('booking.start', booking_id=booking.booking_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-primary">Start rental</button></form>
+        {% elif booking.status == 'active' %}
+        <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#return{{ booking.booking_id }}">Confirm return</button>
+        {% elif booking.status == 'completed' and not booking.reviewed %}
+        <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#review{{ booking.booking_id }}">Review</button>
+        {% endif %}
+      </td>
+    </tr>
+    {% if booking.status == 'active' %}
+    <tr class="collapse" id="return{{ booking.booking_id }}"><td colspan="5">
+      <form class="row g-2" method="post" action="{{ url_for('booking.confirm_return', booking_id=booking.booking_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="col-md-3"><select class="form-select" name="condition_status" required><option value="">Return condition</option><option>excellent</option><option>good</option><option>fair</option><option>damaged</option></select></div>
+        <div class="col-md-7"><input class="form-control" name="notes" maxlength="2000" placeholder="Return notes (optional)"></div>
+        <div class="col-md-2 d-grid"><button class="btn btn-primary">Confirm return</button></div>
+      </form>
+    </td></tr>
+    {% endif %}
+    {% if booking.status == 'completed' and not booking.reviewed %}
+    <tr class="collapse" id="review{{ booking.booking_id }}"><td colspan="5">
+      <form class="row g-2" method="post" action="{{ url_for('booking.review', booking_id=booking.booking_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="col-md-2"><select class="form-select" name="rating" required><option value="">Rating</option>{% for rating in range(1, 6) %}<option value="{{ rating }}">{{ rating }} / 5</option>{% endfor %}</select></div>
+        <div class="col-md-8"><input class="form-control" name="comment" maxlength="2000" placeholder="Comment (optional)"></div>
+        <div class="col-md-2 d-grid"><button class="btn btn-primary">Submit</button></div>
+      </form>
+    </td></tr>
+    {% endif %}
+  {% else %}
+    <tr><td colspan="5" class="text-secondary">No bookings yet. <a href="{{ url_for('equipment.listing') }}">Browse equipment</a>.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

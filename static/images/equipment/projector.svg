@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img">
+  <title>Projector equipment illustration</title>
+  <rect width="900" height="600" rx="34" fill="#f7efe5"/>
+  <circle cx="184" cy="124" r="86" fill="#ecd9c1"/>
+  <ellipse cx="451" cy="481" rx="255" ry="26" fill="#dac8b2"/>
+  <path d="M242 210h427c39 0 70 31 70 70v131c0 39-31 70-70 70H242c-39 0-70-31-70-70V280c0-39 31-70 70-70z" fill="#35343c"/>
+  <path d="M242 210h427c39 0 70 31 70 70v22H172v-22c0-39 31-70 70-70z" fill="#4b4851"/>
+  <circle cx="640" cy="346" r="76" fill="#23242b"/>
+  <circle cx="640" cy="346" r="55" fill="#77818c"/>
+  <circle cx="640" cy="346" r="35" fill="#9ac1c0"/>
+  <circle cx="640" cy="346" r="15" fill="#f4d18e"/>
+  <rect x="230" y="343" width="220" height="12" rx="6" fill="#67636c"/>
+  <rect x="230" y="372" width="160" height="12" rx="6" fill="#67636c"/>
+  <rect x="275" y="478" width="53" height="20" rx="8" fill="#29282f"/>
+  <rect x="588" y="478" width="53" height="20" rx="8" fill="#29282f"/>
+  <circle cx="247" cy="279" r="8" fill="#efb45e"/>
+</svg>

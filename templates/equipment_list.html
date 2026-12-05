@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Browse equipment | RentMate{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div><h1 class="h2 mb-1">Available equipment</h1><p class="text-secondary mb-0">Availability shown here is for today; booking dates are validated when requested.</p></div>
+</div>
+<form class="filter-panel row g-2 mb-4" method="get">
+  <div class="col-lg-4"><label class="visually-hidden" for="q">Search</label><input class="form-control" id="q" name="q" value="{{ request.args.get('q', '') }}" placeholder="Search title, brand, or description"></div>
+  <div class="col-lg-3"><label class="visually-hidden" for="category">Category</label><select class="form-select" id="category" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.category_id }}" {% if request.args.get('category') == category.category_id|string %}selected{% endif %}>{{ category.category_name }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-lg-2"><input class="form-control" name="min_price" type="number" min="0" step="0.01" value="{{ request.args.get('min_price', '') }}" placeholder="Min/day"></div>
+  <div class="col-6 col-lg-2"><input class="form-control" name="max_price" type="number" min="0" step="0.01" value="{{ request.args.get('max_price', '') }}" placeholder="Max/day"></div>
+  <div class="col-lg-1 d-grid"><button class="btn btn-primary" type="submit">Find</button></div>
+</form>
+<div class="row g-4">
+{% set fallback_images = {
+  "Laptops and Tablets": "tablet.svg",
+  "Photography": "camera.svg",
+  "Projectors": "projector.svg",
+  "Musical Instruments": "guitar.svg",
+  "Sports Equipment": "bicycle.svg",
+  "Tools": "tools.svg"
+} %}
+{% for item in items %}
+  <div class="col-sm-6 col-lg-4">
+    <article class="card listing-card h-100">
+      {% set fallback_image = fallback_images.get(item.category_name, "equipment.svg") %}
+      {% if item.primary_image %}
+        <img class="card-img-top listing-image" src="{{ item.primary_image }}" data-fallback-src="{{ url_for('static', filename='images/equipment/' ~ fallback_image) }}" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc" alt="{{ item.title }}">
+      {% else %}
+        <img class="card-img-top listing-image" src="{{ url_for('static', filename='images/equipment/' ~ fallback_image) }}" alt="{{ item.title }}">
+      {% endif %}
+      <div class="card-body d-flex flex-column">
+        <span class="small text-primary">{{ item.category_name }}</span>
+        <h2 class="h5 mt-1">{{ item.title }}</h2>
+        <p class="text-secondary small mb-2">{{ item.brand or "Equipment" }} · {{ item.location or "Location not specified" }}</p>
+        <p class="mb-3"><strong>₹{{ "%.2f"|format(item.daily_rate) }}</strong> / day</p>
+        <a class="btn btn-outline-primary mt-auto" href="{{ url_for('equipment.detail', equipment_id=item.equipment_id) }}">View details</a>
+      </div>
+    </article>
+  </div>
+{% else %}
+  <div class="col-12"><div class="empty-state">No listings match those filters yet.</div></div>
+{% endfor %}
+</div>
+{% endblock %}

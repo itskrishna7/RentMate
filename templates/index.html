@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}RentMate | Share equipment locally{% endblock %}
+{% block content %}
+<section class="hero mb-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge mb-3">Rent locally. Use more. Buy less.</span>
+      <h1 class="display-4 fw-bold">The gear you need, when you need it.</h1>
+      <p class="lead">Discover laptops, cameras, projectors, tools, and more from people and local owners near you.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-light btn-lg" href="{{ url_for('equipment.listing') }}">Explore equipment <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline-light btn-lg" href="{{ url_for('auth.register') }}">Join the community</a>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-card p-4">
+        <h2 class="h4">A simple, trusted rental flow</h2>
+        <ol class="mb-0">
+          <li>Find the right equipment.</li>
+          <li>Request dates and wait for owner approval.</li>
+          <li>Pay securely through the project payment simulation.</li>
+          <li>Return the item and leave a review.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="row g-4">
+  <div class="col-md-4"><div class="feature-card h-100"><span class="small text-uppercase text-secondary fw-semibold">Rent with ease</span><h3 class="mt-2">For renters</h3><p>Search listings, request dates, track payments, and review completed rentals.</p></div></div>
+  <div class="col-md-4"><div class="feature-card h-100"><span class="small text-uppercase text-secondary fw-semibold">Earn from what you own</span><h3 class="mt-2">For owners</h3><p>List equipment, manage requests, and follow rental activity.</p></div></div>
+  <div class="col-md-4"><div class="feature-card h-100"><span class="small text-uppercase text-secondary fw-semibold">Built on trust</span><h3 class="mt-2">Database first</h3><p>Transactions, triggers, constraints, and reports keep important rules close to the data.</p></div></div>
+</div>
+{% endblock %}

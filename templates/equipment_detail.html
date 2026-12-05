@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | RentMate{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    {% if images %}<img class="detail-image rounded-4 mb-3" src="{{ images[0].image_path }}" alt="{{ item.title }}">{% else %}<div class="detail-placeholder rounded-4 mb-3">Equipment photo</div>{% endif %}
+    {% if images|length > 1 %}<div class="d-flex gap-2">{% for image in images[1:] %}<img class="thumbnail" src="{{ image.image_path }}" alt="{{ item.title }}">{% endfor %}</div>{% endif %}
+    <h1 class="h2 mt-4">{{ item.title }}</h1>
+    <p class="text-secondary">{{ item.category_name }} · {{ item.brand or "" }} {{ item.model or "" }} · {{ item.location or "Location not specified" }}</p>
+    <p>{{ item.description or "No description provided." }}</p>
+    <h2 class="h4 mt-4">Reviews</h2>
+    {% for review in reviews %}<div class="review-row"><strong>{{ review.full_name }}</strong> · {{ review.rating }}/5 <p class="mb-0">{{ review.comment or "No written comment." }}</p></div>{% else %}<p class="text-secondary">No reviews yet.</p>{% endfor %}
+  </div>
+  <div class="col-lg-5">
+    <div class="form-panel sticky-lg-top">
+      <p class="small text-secondary mb-1">Owned by {{ item.owner_name }}</p>
+      <p class="h3">₹{{ "%.2f"|format(item.daily_rate) }} <span class="fs-6 fw-normal text-secondary">per day</span></p>
+      <p>Refundable security deposit: <strong>₹{{ "%.2f"|format(item.security_deposit) }}</strong></p>
+      <p>Condition: {{ item.condition_status }}</p>
+      {% if session.get('role') == 'renter' and item.availability_status == 'available' %}
+      <form method="post" action="{{ url_for('booking.book', equipment_id=item.equipment_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3"><label class="form-label" for="start_date">Start date</label><input class="form-control" id="start_date" name="start_date" type="date" required></div>
+        <div class="mb-3"><label class="form-label" for="end_date">Return date (exclusive)</label><input class="form-control" id="end_date" name="end_date" type="date" required></div>
+        <button class="btn btn-primary w-100" type="submit">Request booking</button>
+      </form>
+      {% elif not session.get('user_id') %}
+      <a class="btn btn-primary w-100" href="{{ url_for('auth.login') }}">Sign in to request</a>
+      {% elif session.get('role') != 'renter' %}
+      <div class="alert alert-info mb-0">Sign in as a renter to request this listing.</div>
+      {% else %}
+      <div class="alert alert-warning mb-0">This listing is not accepting booking requests.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

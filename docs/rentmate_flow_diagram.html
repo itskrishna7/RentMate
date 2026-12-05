@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentMate rental lifecycle flow diagram</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; color: #202124; background: #fffaf2; }
+    body { margin: 0; padding: 2rem; }
+    main { max-width: 1000px; margin: auto; }
+    h1 { color: #a52c25; }
+    svg { width: 100%; height: auto; background: #fffdf9; border: 1px solid #e8d9c6; border-radius: 16px; }
+    .node { fill: #fffaf2; stroke: #bb3b32; stroke-width: 3; rx: 14; }
+    .decision { fill: #fff1e7; stroke: #bb3b32; stroke-width: 3; }
+    .arrow { fill: none; stroke: #555; stroke-width: 3; marker-end: url(#arrow); }
+    .label { font-size: 19px; font-weight: 700; fill: #202124; text-anchor: middle; }
+    .detail { font-size: 14px; fill: #454545; text-anchor: middle; }
+    .branch { font-size: 15px; fill: #a52c25; font-weight: 700; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>RentMate rental lifecycle</h1>
+  <p>Booking requests are validated in MySQL. Payments in this project are simulated.</p>
+  <svg viewBox="0 0 1500 2050" role="img" aria-labelledby="title description">
+    <title id="title">RentMate equipment rental workflow</title>
+    <desc id="description">Renter request passes database validation and owner approval before simulated payment, active rental, return, review and history.</desc>
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#555"/></marker></defs>
+    <rect class="node" x="450" y="100" width="600" height="120"/>
+    <text class="label" x="750" y="150">Renter browses equipment</text><text class="detail" x="750" y="182">Search and inspect a listing</text>
+    <path class="arrow" d="M750 220 V280"/>
+    <rect class="node" x="450" y="280" width="600" height="110"/>
+    <text class="label" x="750" y="325">Request rental dates</text><text class="detail" x="750" y="355">Choose start and end dates</text>
+    <path class="arrow" d="M750 390 V450"/>
+    <rect class="node" x="400" y="450" width="700" height="160"/>
+    <text class="label" x="750" y="500">MySQL booking procedure</text><text class="detail" x="750" y="535">Transaction + equipment row lock</text><text class="detail" x="750" y="565">Checks role, dates, overlap and maintenance</text>
+    <path class="arrow" d="M750 610 V660"/>
+    <polygon class="decision" points="750,660 1040,780 750,900 460,780"/>
+    <text class="label" x="750" y="775">Valid and conflict-free?</text><text class="detail" x="750" y="810">Insert pending booking</text>
+    <path class="arrow" d="M460 780 H350"/>
+    <text class="branch" x="355" y="750">No</text>
+    <rect class="node" x="45" y="710" width="305" height="140"/>
+    <text class="label" x="197" y="760">Rejected</text><text class="detail" x="197" y="790">Error shown;</text><text class="detail" x="197" y="815">transaction rolls back</text>
+    <path class="arrow" d="M750 900 V950"/>
+    <rect class="node" x="450" y="950" width="600" height="120"/>
+    <text class="label" x="750" y="995">Owner reviews request</text><text class="detail" x="750" y="1025">Approves or rejects</text>
+    <path class="arrow" d="M750 1070 V1110"/>
+    <polygon class="decision" points="750,1110 1010,1200 750,1290 490,1200"/>
+    <text class="label" x="750" y="1195">Owner approves?</text><text class="detail" x="750" y="1225">Decision recorded</text>
+    <path class="arrow" d="M1010 1200 H1150"/>
+    <text class="branch" x="1060" y="1170">No</text>
+    <rect class="node" x="1150" y="1130" width="300" height="140"/>
+    <text class="label" x="1300" y="1180">Rejected</text><text class="detail" x="1300" y="1210">No payment</text><text class="detail" x="1300" y="1235">is taken</text>
+    <path class="arrow" d="M750 1290 V1340"/>
+    <rect class="node" x="450" y="1340" width="600" height="115"/>
+    <text class="label" x="750" y="1385">Simulated payment</text><text class="detail" x="750" y="1415">No external payment service</text>
+    <path class="arrow" d="M750 1455 V1500"/>
+    <rect class="node" x="450" y="1500" width="600" height="115"/>
+    <text class="label" x="750" y="1545">Rental becomes active</text><text class="detail" x="750" y="1575">Renter uses the equipment</text>
+    <path class="arrow" d="M750 1615 V1660"/>
+    <rect class="node" x="450" y="1660" width="600" height="115"/>
+    <text class="label" x="750" y="1705">Return, charges and review</text><text class="detail" x="750" y="1735">Condition, charges and rating</text>
+    <path class="arrow" d="M750 1775 V1820"/>
+    <rect class="node" x="450" y="1820" width="600" height="115"/>
+    <text class="label" x="750" y="1865">Rental history and reports</text><text class="detail" x="750" y="1895">Completed activity remains traceable</text>
+  </svg>
+  <p>Administrators manage users, categories, complaints and reports separately.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img">
+  <title>Bicycle equipment illustration</title>
+  <rect width="900" height="600" rx="34" fill="#f4eee4"/>
+  <circle cx="701" cy="118" r="92" fill="#e8d9c5"/>
+  <ellipse cx="450" cy="487" rx="285" ry="22" fill="#d9c8b3"/>
+  <circle cx="273" cy="365" r="119" fill="none" stroke="#44434a" stroke-width="14"/>
+  <circle cx="638" cy="365" r="119" fill="none" stroke="#44434a" stroke-width="14"/>
+  <path d="M273 365l124-153 101 153H273l85-106h158l122 106" fill="none" stroke="#d35f49" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="397" cy="212" r="18" fill="#d35f49"/>
+  <circle cx="498" cy="365" r="18" fill="#d35f49"/>
+  <path d="M368 205h-67M601 206h73M644 242l38-39" fill="none" stroke="#44434a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M379 198h-34M650 201h31" fill="none" stroke="#d5aa6f" stroke-width="15" stroke-linecap="round"/>
+</svg>

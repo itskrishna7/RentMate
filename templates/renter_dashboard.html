@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Renter dashboard | RentMate{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">Renter dashboard</h1>
+<div class="row g-3 mb-4">
+  {% for label, value in [('Bookings', counts.total_bookings or 0), ('Active rentals', counts.active_rentals or 0), ('Completed', counts.completed_rentals or 0), ('Pending requests', counts.pending_bookings or 0)] %}
+  <div class="col-6 col-lg-3"><div class="metric-card"><span>{{ label }}</span><strong>{{ value }}</strong></div></div>
+  {% endfor %}
+</div>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4 mb-0">Recent payments</h2><a href="{{ url_for('renter.bookings') }}">View bookings</a></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Equipment</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>
+{% for payment in payments %}<tr><td>{{ payment.equipment_title }}</td><td>₹{{ "%.2f"|format(payment.amount) }}</td><td>{{ payment.payment_status }}</td><td>{{ payment.paid_at or "—" }}</td></tr>{% else %}<tr><td colspan="4" class="text-secondary">No payments yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

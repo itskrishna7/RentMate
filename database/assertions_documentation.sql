@@ -1,0 +1,24 @@
+-- SQL ASSERTION theory only; MySQL 8.0 does not support CREATE ASSERTION.
+-- Do not remove the comment markers and attempt to execute this as MySQL syntax.
+--
+-- Standard SQL example:
+-- CREATE ASSERTION no_overlapping_confirmed_bookings
+-- CHECK (
+--   NOT EXISTS (
+--     SELECT 1
+--     FROM bookings b1
+--     JOIN bookings b2
+--       ON b1.equipment_id = b2.equipment_id
+--      AND b1.booking_id < b2.booking_id
+--      AND b1.status IN ('pending', 'approved', 'paid', 'active')
+--      AND b2.status IN ('pending', 'approved', 'paid', 'active')
+--      AND b1.start_date < b2.end_date
+--      AND b2.start_date < b1.end_date
+--   )
+-- );
+--
+-- MySQL-compatible alternatives:
+-- 1) CHECK constraints for row-local facts (positive rate, valid dates).
+-- 2) Triggers for cross-table validation/auditing.
+-- 3) sp_book_equipment transaction + SELECT ... FOR UPDATE for concurrent booking.
+-- See constraints.sql, triggers.sql, and procedures.sql.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img">
+  <title>Tablet equipment illustration</title>
+  <defs>
+    <linearGradient id="screen" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8c977"/>
+      <stop offset="1" stop-color="#f28a58"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" rx="34" fill="#f8eee0"/>
+  <circle cx="710" cy="112" r="95" fill="#f2d6b7"/>
+  <ellipse cx="451" cy="494" rx="240" ry="28" fill="#ddcbb5"/>
+  <rect x="292" y="106" width="316" height="386" rx="31" fill="#292a32"/>
+  <rect x="309" y="126" width="282" height="338" rx="15" fill="url(#screen)"/>
+  <path d="M309 363c89-126 164 5 282-114v215H309z" fill="#e7644e" opacity=".8"/>
+  <path d="M309 399c94-60 153 38 282-42v107H309z" fill="#e9a057"/>
+  <circle cx="450" cy="478" r="6" fill="#d8d6d1"/>
+  <rect x="180" y="519" width="540" height="13" rx="7" fill="#cfb89e"/>
+</svg>

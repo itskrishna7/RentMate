@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Manage equipment | RentMate{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">Manage your equipment</h1>
+<div class="form-panel mb-5">
+  <h2 class="h4">Add a listing</h2>
+  <form class="row g-3" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-6"><label class="form-label">Title</label><input class="form-control" name="title" maxlength="150" required></div>
+    <div class="col-md-6"><label class="form-label">Category</label><select class="form-select" name="category_id" required><option value="">Select</option>{% for category in categories %}<option value="{{ category.category_id }}">{{ category.category_name }}</option>{% endfor %}</select></div>
+    <div class="col-md-4"><label class="form-label">Brand</label><input class="form-control" name="brand" maxlength="100"></div>
+    <div class="col-md-4"><label class="form-label">Model</label><input class="form-control" name="model" maxlength="100"></div>
+    <div class="col-md-4"><label class="form-label">Location</label><input class="form-control" name="location" maxlength="255"></div>
+    <div class="col-md-4"><label class="form-label">Daily rate</label><input class="form-control" name="daily_rate" type="number" min="0.01" step="0.01" required></div>
+    <div class="col-md-4"><label class="form-label">Security deposit</label><input class="form-control" name="security_deposit" type="number" min="0" step="0.01" value="0" required></div>
+    <div class="col-md-4"><label class="form-label">Image (JPG, PNG, WebP; up to 5 MB)</label><input class="form-control" name="image" type="file" accept=".jpg,.jpeg,.png,.webp"></div>
+    <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="3"></textarea></div>
+    <div class="col-12"><button class="btn btn-primary">Add equipment</button></div>
+  </form>
+</div>
+<h2 class="h4 mb-3">Your listings</h2>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Listing</th><th>Update details</th><th>Maintenance</th><th>Remove</th></tr></thead><tbody>
+{% for item in equipment %}<tr>
+<td><strong>{{ item.title }}</strong><div class="small text-secondary">₹{{ "%.2f"|format(item.daily_rate) }}/day · {{ item.availability_status }}</div></td>
+<td>
+<details><summary>Edit listing</summary>
+<form class="row g-2 mt-2" method="post" action="{{ url_for('owner.update_equipment', equipment_id=item.equipment_id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-12"><input class="form-control form-control-sm" name="title" value="{{ item.title }}" maxlength="150" required></div>
+  <div class="col-12"><select class="form-select form-select-sm" name="category_id" required>{% for category in categories %}<option value="{{ category.category_id }}" {% if category.category_id == item.category_id %}selected{% endif %}>{{ category.category_name }}</option>{% endfor %}</select></div>
+  <div class="col-6"><input class="form-control form-control-sm" name="daily_rate" type="number" min="0.01" step="0.01" value="{{ item.daily_rate }}" required></div>
+  <div class="col-6"><input class="form-control form-control-sm" name="security_deposit" type="number" min="0" step="0.01" value="{{ item.security_deposit }}" required></div>
+  <div class="col-6"><input class="form-control form-control-sm" name="brand" value="{{ item.brand or '' }}" placeholder="Brand"></div>
+  <div class="col-6"><input class="form-control form-control-sm" name="model" value="{{ item.model or '' }}" placeholder="Model"></div>
+  <div class="col-12"><input class="form-control form-control-sm" name="location" value="{{ item.location or '' }}" placeholder="Location"></div>
+  <div class="col-12"><textarea class="form-control form-control-sm" name="description" rows="2" placeholder="Description">{{ item.description or '' }}</textarea></div>
+  <div class="col-12"><button class="btn btn-sm btn-primary">Save changes</button></div>
+</form>
+</details>
+</td>
+<td>
+<details><summary>Schedule</summary>
+<form class="row g-2 mt-2" method="post" action="{{ url_for('owner.schedule_maintenance', equipment_id=item.equipment_id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-12"><input class="form-control form-control-sm" name="maintenance_type" maxlength="100" placeholder="Service type" required></div>
+  <div class="col-6"><input class="form-control form-control-sm" name="start_date" type="date" required></div>
+  <div class="col-6"><input class="form-control form-control-sm" name="end_date" type="date"></div>
+  <div class="col-6"><input class="form-control form-control-sm" name="cost" type="number" min="0" step="0.01" value="0"></div>
+  <div class="col-12"><button class="btn btn-sm btn-outline-primary">Add maintenance</button></div>
+</form>
+</details>
+</td>
+<td><form method="post" data-confirm="Delete this listing? Active bookings prevent deletion." action="{{ url_for('owner.delete_equipment', equipment_id=item.equipment_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>
+</tr>{% else %}<tr><td colspan="4" class="text-secondary">No listings.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

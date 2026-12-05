@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard | RentMate{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><h1 class="h2 mb-0">Admin dashboard</h1><a class="btn btn-outline-primary" href="{{ url_for('admin.reports') }}">Reports</a></div>
+<div class="row g-3 mb-5">
+  {% for label, value in [('Users', metrics.total_users), ('Equipment', metrics.total_equipment), ('Bookings', metrics.total_bookings), ('Completed payments', '₹%.2f'|format(metrics.total_revenue)), ('Open complaints', metrics.pending_complaints)] %}
+  <div class="col-6 col-lg"><div class="metric-card"><span>{{ label }}</span><strong>{{ value or 0 }}</strong></div></div>
+  {% endfor %}
+</div>
+<div class="row g-4 mb-5">
+  <div class="col-lg-6"><div class="feature-card"><h2 class="h5">Monthly bookings</h2><canvas id="monthlyChart" aria-label="Monthly bookings chart"></canvas></div></div>
+  <div class="col-lg-6"><div class="feature-card"><h2 class="h5">Bookings by category</h2><canvas id="categoryChart" aria-label="Category bookings chart"></canvas></div></div>
+</div>
+<h2 class="h4 mb-3">Open complaints</h2>
+{% for complaint in complaints %}
+<div class="feature-card mb-3">
+  <div class="d-flex justify-content-between"><strong>#{{ complaint.complaint_id }} · {{ complaint.subject }}</strong><span>{{ complaint.reporter }} · {{ complaint.status }}</span></div>
+  <form class="row g-2 mt-2" method="post" action="{{ url_for('admin.complaint_status', complaint_id=complaint.complaint_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-md-3"><select class="form-select" name="status"><option value="investigating">Investigating</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></div>
+    <div class="col-md-7"><input class="form-control" name="resolution" placeholder="Resolution note"></div>
+    <div class="col-md-2 d-grid"><button class="btn btn-primary">Update</button></div>
+  </form>
+</div>
+{% else %}<p class="text-secondary">No open complaints.</p>{% endfor %}
+<h2 class="h4 mt-5 mb-3">Create category</h2>
+<form class="row g-2 mb-5" method="post" action="{{ url_for('admin.create_category') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="col-md-4"><input class="form-control" name="category_name" maxlength="100" placeholder="Category name" required></div>
+  <div class="col-md-6"><input class="form-control" name="description" placeholder="Description"></div>
+  <div class="col-md-2 d-grid"><button class="btn btn-primary">Add category</button></div>
+</form>
+<h2 class="h4 mb-3">Manage users</h2>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>User</th><th>Roles</th><th>Status</th><th>Change status</th></tr></thead><tbody>
+{% for user in users %}
+<tr><td>{{ user.full_name }}<div class="small text-secondary">{{ user.email }}</div></td><td>{{ user.roles or "No role" }}</td><td>{{ user.status }}</td><td>
+<form class="d-flex gap-2" method="post" action="{{ url_for('admin.update_user_status', user_id=user.user_id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <select class="form-select form-select-sm" name="status"><option value="active">Active</option><option value="suspended">Suspended</option></select>
+  <button class="btn btn-sm btn-outline-primary">Save</button>
+</form>
+</td></tr>
+{% else %}<tr><td colspan="4">No users.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  const months = {{ monthly|map(attribute='month')|list|tojson }};
+  const monthCounts = {{ monthly|map(attribute='booking_count')|list|tojson }};
+  const categories = {{ categories|map(attribute='category_name')|list|tojson }};
+  const categoryCounts = {{ categories|map(attribute='booking_count')|list|tojson }};
+  new Chart(document.getElementById('monthlyChart'), {type: 'line', data: {labels: months, datasets: [{label: 'Bookings', data: monthCounts, borderColor: '#4868d7', tension: 0.25}]}});
+  new Chart(document.getElementById('categoryChart'), {type: 'bar', data: {labels: categories, datasets: [{label: 'Bookings', data: categoryCounts, backgroundColor: '#69a9a0'}]}});
+</script>
+{% endblock %}

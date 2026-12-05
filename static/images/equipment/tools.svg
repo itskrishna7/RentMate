@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img">
+  <title>Tools equipment illustration</title>
+  <rect width="900" height="600" rx="34" fill="#f6eee3"/>
+  <circle cx="707" cy="118" r="96" fill="#ead9c3"/>
+  <ellipse cx="451" cy="485" rx="234" ry="26" fill="#d9c7b1"/>
+  <path d="M264 390l226-226 54 54-226 226c-17 17-44 17-61 0s-10-37 7-54z" fill="#d25e49"/>
+  <path d="M478 163l31-31c22-22 58-22 80 0l44 44c22 22 22 58 0 80l-31 31z" fill="#44424a"/>
+  <path d="M498 307l168 168c17 17 17 44 0 61s-37 10-54-7L444 361z" fill="#d9a158"/>
+  <path d="M642 447l31-31c22-22 58-22 80 0l24 24-111 111-24-24c-22-22-22-58 0-80z" fill="#4b4850"/>
+  <circle cx="291" cy="394" r="10" fill="#efc986"/>
+</svg>

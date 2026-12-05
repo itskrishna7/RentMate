@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img">
+  <title>Equipment illustration</title>
+  <rect width="900" height="600" rx="34" fill="#f5eee4"/>
+  <circle cx="706" cy="119" r="98" fill="#ead9c3"/>
+  <ellipse cx="451" cy="475" rx="210" ry="25" fill="#d9c8b3"/>
+  <path d="M450 151l174 100v198L450 549 276 449V251z" fill="#d35f49"/>
+  <path d="M450 151v200l174-100z" fill="#e7955d"/>
+  <path d="M450 351L276 251v198l174 100z" fill="#bd503f"/>
+  <path d="M450 351v198l174-100V251z" fill="#d9784f"/>
+  <path d="M364 202l172 98M364 399l172-98" fill="none" stroke="#f2c982" stroke-width="12" stroke-linecap="round"/>
+</svg>
