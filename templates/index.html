@@ -1,33 +1,173 @@
 {% extends "base.html" %}
 {% block title %}RentMate | Share equipment locally{% endblock %}
 {% block content %}
-<section class="hero mb-5">
-  <div class="row align-items-center g-4">
-    <div class="col-lg-7">
-      <span class="badge mb-3">Rent locally. Use more. Buy less.</span>
-      <h1 class="display-4 fw-bold">The gear you need, when you need it.</h1>
-      <p class="lead">Discover laptops, cameras, projectors, tools, and more from people and local owners near you.</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-light btn-lg" href="{{ url_for('equipment.listing') }}">Explore equipment <span aria-hidden="true">→</span></a>
-        <a class="btn btn-outline-light btn-lg" href="{{ url_for('auth.register') }}">Join the community</a>
-      </div>
+<section class="editorial-hero mb-5">
+  <div class="editorial-hero-main">
+    <div>
+      <span class="editorial-eyebrow">
+        <span class="editorial-eyebrow-mark" aria-hidden="true"></span>
+        Rent locally · Use more · Buy less
+      </span>
+      <h1 class="editorial-title">The gear you need, when you need it.</h1>
+      <p class="editorial-subtitle">Discover laptops, cameras, projectors, tools, and more from people and local owners near you.</p>
     </div>
-    <div class="col-lg-5">
-      <div class="hero-card p-4">
-        <h2 class="h4">A simple, trusted rental flow</h2>
-        <ol class="mb-0">
-          <li>Find the right equipment.</li>
-          <li>Request dates and wait for owner approval.</li>
-          <li>Pay securely through the project payment simulation.</li>
-          <li>Return the item and leave a review.</li>
-        </ol>
+
+    <div>
+      <form class="arch-search mb-4" action="{{ url_for('equipment.listing') }}" method="get">
+        <label class="visually-hidden" for="hero-search">Search equipment</label>
+        <input class="form-control" id="hero-search" name="q" type="search" placeholder="Search laptops, cameras, projectors, tools...">
+        <button class="btn btn-accent px-4" type="submit">Search gear</button>
+      </form>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <a class="btn btn-primary" href="{{ url_for('equipment.listing') }}">Explore equipment <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="{{ url_for('auth.register') }}">Join the community</a>
       </div>
     </div>
   </div>
+
+  <aside class="editorial-index">
+    <div>
+      <div class="editorial-index-header">Rental flow · Index 01–04</div>
+      <div class="editorial-index-row">
+        <span class="editorial-index-num">01</span>
+        <div>
+          <div class="fw-semibold small text-ink">Find the right equipment</div>
+          <div class="text-secondary small">Filter local listings by category, brand, or daily rate.</div>
+        </div>
+      </div>
+      <div class="editorial-index-row">
+        <span class="editorial-index-num">02</span>
+        <div>
+          <div class="fw-semibold small text-ink">Request dates &amp; approval</div>
+          <div class="text-secondary small">Select your start and return dates for owner confirmation.</div>
+        </div>
+      </div>
+      <div class="editorial-index-row">
+        <span class="editorial-index-num">03</span>
+        <div>
+          <div class="fw-semibold small text-ink">Pay securely</div>
+          <div class="text-secondary small">Complete checkout through the project payment simulation.</div>
+        </div>
+      </div>
+      <div class="editorial-index-row">
+        <span class="editorial-index-num">04</span>
+        <div>
+          <div class="fw-semibold small text-ink">Return &amp; leave a review</div>
+          <div class="text-secondary small">Hand back the item and rate your rental experience.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="editorial-index-cta d-flex align-items-center justify-content-between gap-3">
+      <div>
+        <div class="fw-semibold small text-ink">Earn from what you own</div>
+        <div class="text-secondary small">List idle gear for verified local renters.</div>
+      </div>
+      <a class="btn btn-outline btn-sm flex-shrink-0" href="{{ url_for('auth.register') }}">Get started</a>
+    </div>
+  </aside>
 </section>
-<div class="row g-4">
-  <div class="col-md-4"><div class="feature-card h-100"><span class="small text-uppercase text-secondary fw-semibold">Rent with ease</span><h3 class="mt-2">For renters</h3><p>Search listings, request dates, track payments, and review completed rentals.</p></div></div>
-  <div class="col-md-4"><div class="feature-card h-100"><span class="small text-uppercase text-secondary fw-semibold">Earn from what you own</span><h3 class="mt-2">For owners</h3><p>List equipment, manage requests, and follow rental activity.</p></div></div>
-  <div class="col-md-4"><div class="feature-card h-100"><span class="small text-uppercase text-secondary fw-semibold">Built on trust</span><h3 class="mt-2">Database first</h3><p>Transactions, triggers, constraints, and reports keep important rules close to the data.</p></div></div>
-</div>
+
+<section class="mb-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+    <div>
+      <h2 class="h4 fw-bold mb-1">Browse by category</h2>
+      <p class="text-secondary small mb-0">Jump straight into popular local equipment categories.</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('equipment.listing') }}">View all listings →</a>
+  </div>
+
+  <div class="cat-tabs mb-4">
+    <a class="cat-tab active" href="{{ url_for('equipment.listing') }}">All equipment</a>
+    <a class="cat-tab" href="{{ url_for('equipment.listing', q='Laptop') }}">Laptops &amp; Tablets</a>
+    <a class="cat-tab" href="{{ url_for('equipment.listing', q='Camera') }}">Photography</a>
+    <a class="cat-tab" href="{{ url_for('equipment.listing', q='Projector') }}">Projectors</a>
+    <a class="cat-tab" href="{{ url_for('equipment.listing', q='Guitar') }}">Musical Instruments</a>
+    <a class="cat-tab" href="{{ url_for('equipment.listing', q='Bicycle') }}">Sports Equipment</a>
+    <a class="cat-tab" href="{{ url_for('equipment.listing', q='Drill') }}">Tools</a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-sm-6 col-lg-4">
+      <article class="equip-tile">
+        <div class="equip-media">
+          <img src="{{ url_for('static', filename='images/equipment/camera.svg') }}" alt="Photography gear">
+        </div>
+        <div class="equip-body">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <span class="spec-chip">Photography</span>
+            <span class="status-dot">Available</span>
+          </div>
+          <h3 class="equip-title">Cameras &amp; Lenses</h3>
+          <p class="equip-meta mb-3">Mirrorless bodies, prime lenses, and studio kits from local creators.</p>
+          <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
+            <span class="equip-price">Daily <span>rentals</span></span>
+            <a class="btn btn-outline btn-sm" href="{{ url_for('equipment.listing', q='Camera') }}">Browse</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-sm-6 col-lg-4">
+      <article class="equip-tile">
+        <div class="equip-media">
+          <img src="{{ url_for('static', filename='images/equipment/tablet.svg') }}" alt="Laptops and tablets">
+        </div>
+        <div class="equip-body">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <span class="spec-chip">Laptops &amp; Tablets</span>
+            <span class="status-dot">Available</span>
+          </div>
+          <h3 class="equip-title">Workstations &amp; Tablets</h3>
+          <p class="equip-meta mb-3">Portable laptops and drawing tablets ready for short-term projects.</p>
+          <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
+            <span class="equip-price">Daily <span>rentals</span></span>
+            <a class="btn btn-outline btn-sm" href="{{ url_for('equipment.listing', q='Laptop') }}">Browse</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-sm-6 col-lg-4">
+      <article class="equip-tile">
+        <div class="equip-media">
+          <img src="{{ url_for('static', filename='images/equipment/tools.svg') }}" alt="Power tools and workshop gear">
+        </div>
+        <div class="equip-body">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <span class="spec-chip">Tools &amp; Projectors</span>
+            <span class="status-dot">Available</span>
+          </div>
+          <h3 class="equip-title">Tools &amp; Event Gear</h3>
+          <p class="equip-meta mb-3">Cordless drills, projectors, and weekend gear without the purchase price.</p>
+          <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
+            <span class="equip-price">Daily <span>rentals</span></span>
+            <a class="btn btn-outline btn-sm" href="{{ url_for('equipment.listing') }}">Browse</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <div class="trust-item">
+    <span class="trust-num">01 / RENT WITH EASE</span>
+    <h3 class="h6 fw-bold mb-0">For renters</h3>
+    <p class="small text-secondary mb-0">Search listings, request dates, track payments, and review completed rentals.</p>
+  </div>
+
+  <div class="trust-item">
+    <span class="trust-num">02 / EARN FROM WHAT YOU OWN</span>
+    <h3 class="h6 fw-bold mb-0">For owners</h3>
+    <p class="small text-secondary mb-0">List equipment, manage requests, and follow rental activity.</p>
+  </div>
+
+  <div class="trust-item">
+    <span class="trust-num">03 / BUILT ON TRUST</span>
+    <h3 class="h6 fw-bold mb-0">Database first</h3>
+    <p class="small text-secondary mb-0">Transactions, triggers, constraints, and reports keep important rules close to the data.</p>
+  </div>
+</section>
 {% endblock %}

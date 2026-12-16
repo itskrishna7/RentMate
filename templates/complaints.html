@@ -1,17 +1,75 @@
 {% extends "base.html" %}
 {% block title %}Complaints | RentMate{% endblock %}
 {% block content %}
-<h1 class="h2 mb-4">Complaints</h1>
-<div class="form-panel mb-5">
-  <h2 class="h4">Submit a complaint</h2>
-  <form method="post" action="{{ url_for('booking.create_complaint') }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <div class="mb-3"><label class="form-label">Related booking (optional)</label><select class="form-select" name="booking_id"><option value="">Not related to a booking</option>{% for booking in bookings %}<option value="{{ booking.booking_id }}">#{{ booking.booking_id }} · {{ booking.start_date }} to {{ booking.end_date }}</option>{% endfor %}</select></div>
-    <div class="mb-3"><label class="form-label">Subject</label><input class="form-control" name="subject" maxlength="200" required></div>
-    <div class="mb-3"><label class="form-label">Details</label><textarea class="form-control" name="description" rows="4" required></textarea></div>
-    <button class="btn btn-primary">Submit complaint</button>
-  </form>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Complaints &amp; support</h1>
+    <p class="page-subtitle">Report an issue with a booking or equipment and follow resolution updates.</p>
+  </div>
 </div>
-<h2 class="h4 mb-3">Your submissions</h2>
-{% for complaint in complaints %}<article class="feature-card mb-3"><div class="d-flex justify-content-between"><strong>{{ complaint.subject }}</strong><span class="badge text-bg-secondary">{{ complaint.status }}</span></div><p class="mt-2 mb-1">{{ complaint.description }}</p>{% if complaint.resolution %}<p class="mb-0 text-secondary">Resolution: {{ complaint.resolution }}</p>{% endif %}</article>{% else %}<p class="text-secondary">No complaints submitted.</p>{% endfor %}
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-5">
+    <div class="form-panel">
+      <h2 class="h4 mb-1">Submit a complaint</h2>
+      <p class="text-secondary small mb-4">Provide booking details if applicable so our team can investigate quickly.</p>
+      <form method="post" action="{{ url_for('booking.create_complaint') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label" for="complaint_booking_id">Related booking (optional)</label>
+          <select class="form-select" id="complaint_booking_id" name="booking_id">
+            <option value="">Not related to a booking</option>
+            {% for booking in bookings %}
+            <option value="{{ booking.booking_id }}">#{{ booking.booking_id }} &middot; {{ booking.start_date }} to {{ booking.end_date }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="complaint_subject">Subject</label>
+          <input class="form-control" id="complaint_subject" name="subject" maxlength="200" placeholder="Brief summary of the issue" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="complaint_description">Details</label>
+          <textarea class="form-control" id="complaint_description" name="description" rows="4" placeholder="Describe what happened..." required></textarea>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Submit complaint</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="arch-panel">
+      <div class="arch-panel-header">
+        <h2 class="arch-panel-title">Your submissions</h2>
+        <span class="mono text-secondary small">{{ complaints|length }} TOTAL</span>
+      </div>
+      <div class="arch-panel-body">
+        {% if complaints %}
+        <div class="d-grid gap-3">
+          {% for complaint in complaints %}
+          <article class="p-3 border bg-surface">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <strong class="text-ink">{{ complaint.subject }}</strong>
+              <span class="status-pill status-{{ complaint.status }}">{{ complaint.status|replace('_', ' ')|title }}</span>
+            </div>
+            <p class="mb-0 text-secondary small">{{ complaint.description }}</p>
+            {% if complaint.resolution %}
+            <div class="mt-3 p-2 px-3 bg-light border-start border-3 border-success small">
+              <strong class="text-ink">Resolution:</strong> <span class="text-secondary">{{ complaint.resolution }}</span>
+            </div>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+          <div class="empty-state-icon">&#9993;</div>
+          <h3 class="h5 mb-1 text-ink">No complaints submitted</h3>
+          <p class="mb-0 small">Any support requests you submit will appear here with their live status.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}

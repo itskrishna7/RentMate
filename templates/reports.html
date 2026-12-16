@@ -1,13 +1,78 @@
 {% extends "base.html" %}
 {% block title %}Reports | RentMate{% endblock %}
 {% block content %}
-<h1 class="h2 mb-4">Reports and analytics</h1>
-<h2 class="h4">Equipment performance</h2>
-<div class="table-responsive mb-5"><table class="table"><thead><tr><th>Equipment</th><th>Category</th><th>Owner</th><th>Bookings</th><th>Completed</th><th>Rent</th><th>Avg rating</th></tr></thead><tbody>
-{% for item in equipment %}<tr><td>{{ item.title }}</td><td>{{ item.category_name }}</td><td>{{ item.owner_name }}</td><td>{{ item.booking_count }}</td><td>{{ item.completed_count }}</td><td>₹{{ "%.2f"|format(item.gross_rent) }}</td><td>{{ "%.1f"|format(item.average_rating) }}</td></tr>{% else %}<tr><td colspan="7">No equipment data.</td></tr>{% endfor %}
-</tbody></table></div>
-<h2 class="h4">Owner rental summary</h2>
-<div class="table-responsive"><table class="table"><thead><tr><th>Owner</th><th>Listings</th><th>Completed rentals</th><th>Rental earnings</th></tr></thead><tbody>
-{% for owner in owners %}<tr><td>{{ owner.owner_name }}</td><td>{{ owner.listed_equipment }}</td><td>{{ owner.completed_rentals }}</td><td>₹{{ "%.2f"|format(owner.rental_earnings) }}</td></tr>{% else %}<tr><td colspan="4">No owner data.</td></tr>{% endfor %}
-</tbody></table></div>
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Reports and analytics</h1>
+    <p class="page-subtitle">Equipment performance metrics and owner rental earnings across the marketplace.</p>
+  </div>
+</div>
+
+<div class="arch-panel mb-5">
+  <div class="arch-panel-header">
+    <h2 class="arch-panel-title">Equipment performance</h2>
+    <span class="spec-chip mono">{{ equipment|length }} items</span>
+  </div>
+  <div class="arch-table-wrap">
+    <table class="table arch-table align-middle">
+      <thead>
+        <tr>
+          <th>Equipment</th>
+          <th>Category</th>
+          <th>Owner</th>
+          <th>Bookings</th>
+          <th>Completed</th>
+          <th>Rent</th>
+          <th>Avg rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in equipment %}
+        <tr>
+          <td class="fw-semibold">{{ item.title }}</td>
+          <td><span class="spec-chip">{{ item.category_name }}</span></td>
+          <td>{{ item.owner_name }}</td>
+          <td class="mono">{{ item.booking_count }}</td>
+          <td class="mono">{{ item.completed_count }}</td>
+          <td class="mono fw-semibold">₹{{ "%.2f"|format(item.gross_rent) }}</td>
+          <td><span class="spec-chip mono">★ {{ "%.1f"|format(item.average_rating) }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-secondary text-center py-4">No equipment data.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="arch-panel">
+  <div class="arch-panel-header">
+    <h2 class="arch-panel-title">Owner rental summary</h2>
+    <span class="spec-chip mono">{{ owners|length }} owners</span>
+  </div>
+  <div class="arch-table-wrap">
+    <table class="table arch-table align-middle">
+      <thead>
+        <tr>
+          <th>Owner</th>
+          <th>Listings</th>
+          <th>Completed rentals</th>
+          <th>Rental earnings</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for owner in owners %}
+        <tr>
+          <td class="fw-semibold">{{ owner.owner_name }}</td>
+          <td class="mono">{{ owner.listed_equipment }}</td>
+          <td class="mono">{{ owner.completed_rentals }}</td>
+          <td class="mono fw-semibold">₹{{ "%.2f"|format(owner.rental_earnings) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-secondary text-center py-4">No owner data.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endblock %}

@@ -1,15 +1,52 @@
 {% extends "base.html" %}
 {% block title %}Create account | RentMate{% endblock %}
 {% block content %}
-<div class="form-panel mx-auto">
-  <h1 class="h2 mb-4">Create your account</h1>
-  <form method="post">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <div class="mb-3"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" maxlength="100" required autocomplete="name"></div>
-    <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" maxlength="255" required autocomplete="email"></div>
-    <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" minlength="10" required autocomplete="new-password"><div class="form-text">Use at least 10 characters.</div></div>
-    <div class="mb-3"><label class="form-label" for="role">I want to</label><select class="form-select" id="role" name="role" required><option value="renter">Rent equipment</option><option value="owner">List equipment</option></select></div>
-    <button class="btn btn-primary w-100" type="submit">Create account</button>
-  </form>
+<div class="auth-split">
+  <div class="auth-visual">
+    <div>
+      <div class="editorial-eyebrow mb-3" style="color: #E4E4E0;">
+        <span class="editorial-eyebrow-mark"></span>
+        Account registration
+      </div>
+      <h2 class="h1 fw-bold mb-3">One account for renting or listing equipment.</h2>
+      <p class="mb-0">Join RentMate to book gear for your next project or turn idle equipment into steady income.</p>
+    </div>
+    <ul class="auth-feature-list mt-4">
+      <li><span class="auth-feature-num">01</span> Instant booking requests &amp; status tracking</li>
+      <li><span class="auth-feature-num">02</span> Condition check-ins on every handover</li>
+      <li><span class="auth-feature-num">03</span> Verified community reviews &amp; support</li>
+    </ul>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">Choose whether you want to rent gear or list your own.</p>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label" for="full_name">Full name</label>
+          <input class="form-control" id="full_name" name="full_name" maxlength="100" placeholder="Alex Rivera" required autocomplete="name">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-control" id="email" name="email" type="email" maxlength="255" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" minlength="10" placeholder="At least 10 characters" required autocomplete="new-password">
+          <div class="form-text">Use at least 10 characters.</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="role">I want to</label>
+          <select class="form-select" id="role" name="role" required>
+            <option value="renter">Rent equipment</option>
+            <option value="owner">List equipment</option>
+          </select>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Create account</button>
+      </form>
+      <p class="mt-4 mb-0 text-center text-secondary small">Already have an account? <a class="fw-semibold" href="{{ url_for('auth.login') }}">Sign in</a></p>
+    </div>
+  </div>
 </div>
 {% endblock %}

@@ -1,5 +1,18 @@
 {% extends "base.html" %}
 {% block title %}Error {{ code }} | RentMate{% endblock %}
 {% block content %}
-<div class="empty-state text-center"><div class="display-4 fw-bold">{{ code }}</div><p class="lead">{{ message }}</p><a class="btn btn-primary" href="{{ url_for('index') }}">Return home</a></div>
+<div class="row justify-content-center py-4">
+  <div class="col-md-8 col-lg-6">
+    <div class="empty-state">
+      <div class="empty-state-icon" aria-hidden="true">!</div>
+      <span class="spec-chip mono mb-3">HTTP {{ code }}</span>
+      <h1 class="display-4 fw-bold mono text-ink mb-2">{{ code }}</h1>
+      <p class="lead text-secondary mb-4">{{ message }}</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a class="btn btn-primary" href="{{ url_for('index') }}">Return home</a>
+        <a class="btn btn-outline" href="{{ url_for('equipment.listing') }}">Browse equipment</a>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}
